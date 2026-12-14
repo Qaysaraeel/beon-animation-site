@@ -14,9 +14,8 @@
   --color-border: #e4e4e7;
   --color-ring: #18181b;
 
-  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Archivo', ui-sans-serif, system-ui, sans-serif;
-  --font-pixel: 'Pixelify Sans', ui-monospace, monospace;
+  --font-sans: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-heading: 'Inter Tight', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 @layer base {
@@ -25,12 +24,19 @@
   }
   body {
     @apply bg-background font-sans text-foreground antialiased;
+    letter-spacing: -0.01em;
     /* soft sky gradient, as in the reference */
     background-image:
       radial-gradient(1200px 700px at 50% 30%, #ffffff 0%, transparent 60%),
       linear-gradient(180deg, #e6eff9 0%, #dbe7f5 55%, #e9eef8 100%);
     background-attachment: fixed;
     min-height: 100dvh;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.035em;
+    font-weight: 500;
   }
   :focus-visible {
     outline: 2px solid var(--color-accent);

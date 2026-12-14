@@ -29,9 +29,9 @@ export function HeroText({ still }: { still: boolean }) {
   }, [n, del, line.length, still, i])
 
   return (
-    <p aria-hidden className="h-8 font-heading text-lg text-muted-foreground sm:text-xl">
+    <p aria-hidden className="h-7 text-[17px] text-[#5b6b8c]">
       {still ? line : line.slice(0, n)}
-      {!still && <span className="ml-0.5 inline-block h-5 w-0.5 translate-y-0.5 animate-pulse bg-accent" />}
+      {!still && <span className="ml-0.5 inline-block h-4 w-px translate-y-0.5 animate-pulse bg-[#5b6b8c]" />}
     </p>
   )
 }

@@ -72,18 +72,18 @@ export function StyleDetail({ id, onClose, onNavigate }: Props) {
             transition={{ delay: 0.12, duration: 0.3 }}
             className="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-1 sm:py-4 sm:pr-4"
           >
-            <div className="flex items-center gap-2 font-pixel text-sm text-muted-foreground">
+            <div className="flex items-center gap-2 font-medium tabular-nums text-sm text-muted-foreground">
               <span>{String(s.no).padStart(2, '0')}</span>
               <span className="rounded-md bg-muted px-2 py-0.5 text-foreground">{s.group}</span>
             </div>
-            <h2 id="style-title" className="font-heading text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h2 id="style-title" className="font-heading text-3xl font-medium tracking-tight sm:text-4xl">
               {s.name}
             </h2>
             <p className="text-muted-foreground">{t(s.tagline)}</p>
             <dl className="grid gap-3">
               <div className="rounded-2xl bg-muted/70 p-4">
                 <dt className="text-sm text-muted-foreground">{t(homeUi.tokenLabel)}</dt>
-                <dd className="font-heading text-3xl font-semibold">{`${s.tokenPct[0]}–${s.tokenPct[1]}%`}</dd>
+                <dd className="font-heading text-3xl font-medium">{`${s.tokenPct[0]}–${s.tokenPct[1]}%`}</dd>
                 <dd className="text-xs text-muted-foreground">{t(homeUi.tokenNote)}</dd>
               </div>
               <div className="rounded-2xl bg-muted/70 p-4">

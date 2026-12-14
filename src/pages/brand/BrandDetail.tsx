@@ -18,7 +18,7 @@ export function BrandDetail({ id, onClose }: { id: BrandId | null; onClose(): vo
           <div className="flex items-center gap-4">
             <img src={b.logo} alt="" className="h-14 w-28 object-contain" />
             <div>
-              <h2 id="brand-title" className="font-heading text-2xl font-semibold sm:text-3xl">
+              <h2 id="brand-title" className="font-heading text-2xl font-medium sm:text-3xl">
                 {b.name}
               </h2>
               <p className="text-muted-foreground">{t(b.about)}</p>
@@ -31,7 +31,7 @@ export function BrandDetail({ id, onClose }: { id: BrandId | null; onClose(): vo
             className="mt-6 grid gap-6"
           >
             <section>
-              <h3 className="mb-2 font-pixel text-sm text-muted-foreground">{t(brandUi.palette)}</h3>
+              <h3 className="mb-2 font-medium tabular-nums text-sm text-muted-foreground">{t(brandUi.palette)}</h3>
               <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {b.palette.map((p) => (
                   <li key={p.hex} className="overflow-hidden rounded-xl ring-1 ring-border">
@@ -45,15 +45,15 @@ export function BrandDetail({ id, onClose }: { id: BrandId | null; onClose(): vo
               </ul>
             </section>
             <section>
-              <h3 className="mb-1 font-pixel text-sm text-muted-foreground">{t(brandUi.talent)}</h3>
+              <h3 className="mb-1 font-medium tabular-nums text-sm text-muted-foreground">{t(brandUi.talent)}</h3>
               <p>{t(b.talent)}</p>
             </section>
             <section>
-              <h3 className="mb-2 font-pixel text-sm text-muted-foreground">{t(brandUi.rules)}</h3>
+              <h3 className="mb-2 font-medium tabular-nums text-sm text-muted-foreground">{t(brandUi.rules)}</h3>
               <ol className="grid gap-2">
                 {b.rules.map((r, i) => (
                   <li key={i} className="flex gap-3 rounded-xl bg-muted/70 p-3">
-                    <span className="font-pixel text-accent">{i + 1}</span>
+                    <span className="font-medium tabular-nums text-accent">{i + 1}</span>
                     <span>{t(r)}</span>
                   </li>
                 ))}

@@ -29,7 +29,7 @@ export function StageTimeline() {
               <motion.span layoutId="stage-pill" className="absolute inset-0 rounded-xl bg-card shadow-sm" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />
             )}
             <span className="relative flex flex-col items-center leading-tight">
-              <span className="font-pixel">{st.no}</span>
+              <span className="font-medium tabular-nums">{st.no}</span>
               <span className="hidden sm:block">{t(st.name)}</span>
               <span className="sr-only sm:hidden">{t(st.name)}</span>
             </span>
@@ -46,11 +46,11 @@ export function StageTimeline() {
             className="grid gap-2 sm:grid-cols-2"
           >
             <div className="rounded-xl bg-card p-3 ring-1 ring-border">
-              <p className="font-pixel text-xs text-muted-foreground">{t(docsUi.claudeSends)}</p>
+              <p className="font-medium tabular-nums text-xs text-muted-foreground">{t(docsUi.claudeSends)}</p>
               <p>{t(s.claudeSends)}</p>
             </div>
             <div className="rounded-xl bg-card p-3 ring-1 ring-border">
-              <p className="font-pixel text-xs text-muted-foreground">{t(docsUi.youReply)}</p>
+              <p className="font-medium tabular-nums text-xs text-muted-foreground">{t(docsUi.youReply)}</p>
               <p>{t(s.youReply)}</p>
             </div>
           </motion.div>

@@ -75,7 +75,7 @@ function Card({
                 <img src={b.logo} alt="" draggable={false} className="max-h-16 w-4/5 object-contain sm:max-h-20" />
               </span>
               <span className="flex w-full flex-col items-center gap-2">
-                <span className="font-heading text-xs font-semibold sm:text-base">{b.name}</span>
+                <span className="font-heading text-xs font-medium sm:text-base">{b.name}</span>
                 <span className="flex gap-1" aria-hidden>
                   {b.palette.map((p) => (
                     <span key={p.hex} className="size-2.5 rounded-full ring-1 ring-black/10 sm:size-3" style={{ background: p.hex }} />

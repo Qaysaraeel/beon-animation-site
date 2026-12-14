@@ -2,6 +2,7 @@ import { NavLink } from 'react-router'
 import { motion } from 'motion/react'
 import { useLang } from '../i18n/lang'
 import { ui } from '../i18n/ui'
+import { Logo } from './Logo'
 
 const GITHUB = 'https://github.com/Qaysaraeel/beon-animation'
 
@@ -20,9 +21,9 @@ export function Navbar() {
         aria-label="Main"
         className="flex items-center gap-1 rounded-2xl border border-border bg-card/80 p-1 shadow-sm backdrop-blur"
       >
-        <span className="hidden px-2 font-pixel text-sm text-foreground sm:inline" aria-hidden>
-          qay.
-        </span>
+        <NavLink to="/" aria-label="Qaysar" className="hidden py-1 sm:inline-flex">
+          <Logo />
+        </NavLink>
         {links.map((l) => (
           <NavLink
             key={l.to}
@@ -39,13 +40,22 @@ export function Navbar() {
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                   />
                 )}
-                <span className="relative">{t(l.label)}</span>
+                <span className="relative inline-flex items-center gap-1.5">
+                  <svg viewBox="0 0 8 8" className="size-2 opacity-50" aria-hidden>
+                    <path d="M2.5 1.5 5 4 2.5 6.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                  </svg>
+                  {t(l.label)}
+                </span>
               </>
             )}
           </NavLink>
         ))}
       </nav>
       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+        <span className="hidden min-h-11 items-center gap-2 rounded-xl border border-border bg-card/80 px-3 text-sm backdrop-blur lg:inline-flex">
+          <span className="size-2 rounded-full bg-emerald-500 shadow-[0_0_0_3px_rgba(16,185,129,0.2)]" aria-hidden />
+          {t(ui.status)}
+        </span>
         <button
           type="button"
           onClick={() => setLang(next)}

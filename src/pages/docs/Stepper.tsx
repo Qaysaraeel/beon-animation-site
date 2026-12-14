@@ -25,12 +25,12 @@ export function Stepper() {
                 className="flex min-h-14 w-full cursor-pointer items-center gap-4 p-2 pr-4 text-left"
               >
                 <span
-                  className={`grid size-7 shrink-0 place-items-center rounded-full font-pixel text-sm transition-colors ${isOpen ? 'bg-primary text-on-primary' : 'bg-muted text-foreground'}`}
+                  className={`grid size-7 shrink-0 place-items-center rounded-full font-medium tabular-nums text-sm transition-colors ${isOpen ? 'bg-primary text-on-primary' : 'bg-muted text-foreground'}`}
                   style={{ marginLeft: '0.375rem' }}
                 >
                   {s.no}
                 </span>
-                <span className="flex-1 font-heading text-lg font-semibold">{t(s.title)}</span>
+                <span className="flex-1 font-heading text-lg font-medium">{t(s.title)}</span>
                 <motion.span animate={{ rotate: isOpen ? 45 : 0 }} aria-hidden className="text-xl text-muted-foreground">
                   +
                 </motion.span>
@@ -50,7 +50,7 @@ export function Stepper() {
                       {s.example && (
                         <div className="mt-3 overflow-hidden rounded-xl bg-primary text-on-primary">
                           <div className="flex items-center justify-between gap-2 border-b border-white/10 px-3 py-1.5">
-                            <span className="font-pixel text-xs opacity-70">{s.example.kind === 'folder' ? 'folder' : 'prompt'}</span>
+                            <span className="font-medium tabular-nums text-xs opacity-70">{s.example.kind === 'folder' ? 'folder' : 'prompt'}</span>
                             <CopyButton text={s.example.text} />
                           </div>
                           <pre className="overflow-x-auto p-3 text-xs leading-relaxed whitespace-pre sm:text-sm">

@@ -37,7 +37,7 @@ export function Home() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -4, scale: 0.95 }}
             aria-live="polite"
-            className="absolute -top-12 left-1/2 -translate-x-1/2 rounded-2xl bg-card px-4 py-2 font-pixel text-sm whitespace-nowrap shadow-md after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-card"
+            className="absolute -top-12 left-1/2 -translate-x-1/2 rounded-xl bg-card px-3.5 py-1.5 text-[15px] whitespace-nowrap shadow-[0_6px_20px_-8px_rgba(15,23,42,0.25)] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-8 after:border-transparent after:border-t-card"
           >
             {t(bubbles[bubble])}
           </motion.span>
@@ -60,7 +60,7 @@ export function Home() {
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: ready ? 1 : 0 }}
-        className="font-pixel text-xs tracking-wide text-muted-foreground"
+        className="text-[13px] text-muted-foreground"
       >
         {t(homeUi.hint)}
       </motion.p>

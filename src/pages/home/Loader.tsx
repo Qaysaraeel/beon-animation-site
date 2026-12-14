@@ -42,7 +42,7 @@ export function Loader({ onDone }: { onDone(): void }) {
         <motion.div
           aria-hidden
           exit={{ opacity: 0, y: -8 }}
-          className="pointer-events-none absolute top-[18%] left-1/2 z-20 -translate-x-1/2 rounded-full bg-card/90 px-4 py-1.5 font-pixel text-sm shadow-sm"
+          className="pointer-events-none absolute top-[18%] left-1/2 z-20 -translate-x-1/2 rounded-full bg-card/90 px-4 py-1.5 font-medium tabular-nums text-sm shadow-sm"
         >
           {t(homeUi.loading)} {shown}%
         </motion.div>
