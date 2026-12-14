@@ -321,40 +321,27 @@ export function StyleDetail({ id, onClose, onNavigate }: Props) {
             </h2>
             <p className="mt-1 text-[15px] text-[#6e6e73]">{t(s.tagline)}</p>
 
-            <dl className="mt-5 grid w-full grid-cols-3 divide-x divide-black/[0.07] rounded-2xl bg-white/70 py-3.5 text-left shadow-[0_1px_2px_rgba(0,0,0,0.04)] ring-1 ring-black/[0.06] backdrop-blur">
+            <dl className="mt-6 grid w-full grid-cols-3">
               <Stat
-                icon={<IconSpark />}
                 label={t(homeUi.statToken)}
                 value={`${s.tokenPct[0]}–${s.tokenPct[1]}%`}
                 sub={t(homeUi.tokenShort)}
               />
               <Stat
-                icon={<IconClock />}
                 label={t(homeUi.statRender)}
                 value={t(homeUi.renderBig)}
                 sub={t(homeUi.renderShort)}
               />
               <Stat
-                icon={<IconFrame />}
                 label={t(homeUi.statFormat)}
-                value={s.formats.split(" · ")[0]}
-                sub={`${s.formats.includes("·") ? s.formats + " · " : ""}${s.durationSec} ${t(homeUi.seconds)}`}
+                value={`${s.durationSec} ${t(homeUi.seconds)}`}
+                sub={s.formats}
               />
             </dl>
 
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-              <span className="text-[13px] text-[#86868b]">
-                {t(homeUi.bestFor)}
-              </span>
-              {s.bestFor.map((b) => (
-                <span
-                  key={b.id}
-                  className="rounded-full bg-black/[0.05] px-3 py-1 text-[13px] text-[#1d1d1f]"
-                >
-                  {t(b)}
-                </span>
-              ))}
-            </div>
+            <p className="mt-5 text-[13px] text-[#86868b]">
+              {t(homeUi.bestFor)} <span className="text-[#1d1d1f]">{s.bestFor.map((b) => t(b)).join(' · ')}</span>
+            </p>
           </motion.div>
         </div>
       )}
@@ -362,55 +349,12 @@ export function StyleDetail({ id, onClose, onNavigate }: Props) {
   );
 }
 
-function Stat({
-  icon,
-  label,
-  value,
-  sub,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  sub: string;
-}) {
+function Stat({ label, value, sub }: { label: string; value: string; sub: string }) {
   return (
-    <div className="min-w-0 px-3 sm:px-4">
-      <dt className="flex items-center gap-1.5 text-[12px] text-[#86868b]">
-        <span className="text-[#1d1d1f]/70">{icon}</span>
-        {label}
-      </dt>
-      <dd className="mt-1 text-[19px] leading-none font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[21px]">
-        {value}
-      </dd>
+    <div className="flex min-w-0 flex-col items-center px-2">
+      <dt className="text-[12px] text-[#86868b]">{label}</dt>
+      <dd className="mt-1 text-[22px] leading-none font-semibold tracking-[-0.025em] text-[#1d1d1f] sm:text-[24px]">{value}</dd>
       <dd className="mt-1.5 text-[11px] leading-snug text-[#86868b]">{sub}</dd>
     </div>
-  );
+  )
 }
-
-const ico = {
-  viewBox: "0 0 16 16",
-  className: "size-3.5",
-  fill: "none",
-  stroke: "currentColor",
-  strokeWidth: 1.5,
-  "aria-hidden": true,
-} as const;
-const IconSpark = () => (
-  <svg {...ico}>
-    <path
-      d="M8 1.5v3M8 11.5v3M1.5 8h3M11.5 8h3M3.4 3.4l2.1 2.1M10.5 10.5l2.1 2.1M3.4 12.6l2.1-2.1M10.5 5.5l2.1-2.1"
-      strokeLinecap="round"
-    />
-  </svg>
-);
-const IconClock = () => (
-  <svg {...ico}>
-    <circle cx="8" cy="8" r="6.25" />
-    <path d="M8 4.5V8l2.5 1.5" strokeLinecap="round" />
-  </svg>
-);
-const IconFrame = () => (
-  <svg {...ico}>
-    <rect x="4.5" y="1.5" width="7" height="13" rx="1.5" />
-  </svg>
-);
