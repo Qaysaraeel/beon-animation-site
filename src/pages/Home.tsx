@@ -9,6 +9,7 @@ import { HeroText } from './home/HeroText'
 import { Loader } from './home/Loader'
 import { StyleDetail } from './home/StyleDetail'
 import { useDesktop, useReduced } from './home/useMedia'
+import { PixelDust } from '../components/PixelDust'
 
 export function Home() {
   const { t } = useLang()
@@ -71,6 +72,7 @@ export function Home() {
     <LayoutGroup>
       <section className="relative mx-auto h-[calc(100dvh-16px)] min-h-[620px] w-full max-w-[1400px] overflow-hidden sm:h-[calc(100dvh-24px)]">
         <Loader onDone={onLoaded} />
+        <PixelDust />
         <FloatingCards selected={selected} onSelect={setSelected} scale={desktop ? 1 : 0.62} still={still} />
         <div className="pointer-events-none absolute inset-0 grid place-items-center pt-10">{hero}</div>
       </section>
