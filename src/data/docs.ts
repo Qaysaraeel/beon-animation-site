@@ -63,7 +63,7 @@ export const stages: Stage[] = [
   {
     no: 2,
     name: { id: 'Preview', en: 'Preview' },
-    claudeSends: { id: '3–4 gambar still di output/preview/', en: '3–4 stills in output/preview/' },
+    claudeSends: { id: '10–15 gambar still di output/preview/', en: '10–15 stills in output/preview/' },
     youReply: { id: '"latarnya terlalu polos, tambah properti"', en: '"background is too plain, add props"' },
   },
   {
