@@ -30,7 +30,7 @@ export default function App() {
       <Navbar />
       <AvatarHost stage={stage}>
         {/* both pages share one grid cell while one slides out and the other in */}
-        <div className="grid min-h-[inherit]">
+        <div className="grid min-h-[inherit] grid-cols-[minmax(0,1fr)]">
           <AnimatePresence initial={false} custom={nav.dir}>
             <Routes location={location} key={location.pathname}>
               <Route path="/" element={page(<Home />)} />
