@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router'
 import { vi } from 'vitest'
@@ -110,4 +110,13 @@ test('reduced motion: cards are static', () => {
   } finally {
     window.matchMedia = orig
   }
+})
+
+test('dragging a style card does not open the detail', () => {
+  mount()
+  const b = card(/Pop Comic Page/)
+  fireEvent.pointerDown(b, { clientX: 50, clientY: 50 })
+  fireEvent.pointerUp(b, { clientX: 90, clientY: 60 })
+  fireEvent.click(b)
+  expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
 })

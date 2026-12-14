@@ -54,7 +54,7 @@ export function Home() {
 
   const hero = (
     <div className="pointer-events-none flex flex-col items-center gap-3 text-center [&>*]:pointer-events-auto">
-      {avatar(200)}
+      {avatar(desktop ? 200 : 128)}
       <h1 className="sr-only">{t(homeUi.heroTitle)}</h1>
       <HeroText still={still} />
       <motion.p
@@ -71,25 +71,8 @@ export function Home() {
     <LayoutGroup>
       <section className="relative mx-auto h-[calc(100dvh-16px)] min-h-[620px] w-full max-w-[1400px] overflow-hidden sm:h-[calc(100dvh-24px)]">
         <Loader onDone={onLoaded} />
-        {desktop ? (
-          <>
-            <FloatingCards selected={selected} onSelect={setSelected} layout="scatter" still={still} />
-            <div className="pointer-events-none absolute inset-0 grid place-items-center pt-10">{hero}</div>
-          </>
-        ) : (
-          <div className="absolute inset-0 flex flex-col items-center justify-center gap-10 px-4 pt-16">
-            <div className="relative aspect-square w-full max-w-[420px]">
-              <FloatingCards selected={selected} onSelect={setSelected} layout="orbit" still={still} />
-              <div className="pointer-events-none absolute inset-0 grid place-items-center [&>*]:pointer-events-auto">
-                {avatar(116)}
-              </div>
-            </div>
-            <div className="text-center">
-              <h1 className="sr-only">{t(homeUi.heroTitle)}</h1>
-              <HeroText still={still} />
-            </div>
-          </div>
-        )}
+        <FloatingCards selected={selected} onSelect={setSelected} scale={desktop ? 1 : 0.62} still={still} />
+        <div className="pointer-events-none absolute inset-0 grid place-items-center pt-10">{hero}</div>
       </section>
       <StyleDetail id={selected} onClose={() => setSelected(null)} onNavigate={setSelected} />
     </LayoutGroup>

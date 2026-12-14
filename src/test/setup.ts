@@ -45,3 +45,10 @@ if (!('IntersectionObserver' in window)) {
 // Run motion animations instantly in tests (exit animations included).
 import { MotionGlobalConfig } from 'motion/react'
 MotionGlobalConfig.skipAnimations = true
+if (!('ResizeObserver' in window)) {
+  ;(window as unknown as { ResizeObserver: unknown }).ResizeObserver = class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  }
+}
