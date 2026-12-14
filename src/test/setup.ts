@@ -21,3 +21,27 @@ if (!window.matchMedia) {
       dispatchEvent: () => false,
     }) as MediaQueryList
 }
+
+// jsdom has no media playback or IntersectionObserver.
+Object.defineProperty(HTMLMediaElement.prototype, 'play', {
+  configurable: true,
+  value: function () {
+    return Promise.resolve()
+  },
+})
+Object.defineProperty(HTMLMediaElement.prototype, 'pause', { configurable: true, value: function () {} })
+if (!('IntersectionObserver' in window)) {
+  class IO {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+    takeRecords() {
+      return []
+    }
+  }
+  ;(window as unknown as { IntersectionObserver: unknown }).IntersectionObserver = IO
+}
+
+// Run motion animations instantly in tests (exit animations included).
+import { MotionGlobalConfig } from 'motion/react'
+MotionGlobalConfig.skipAnimations = true

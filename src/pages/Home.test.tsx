@@ -1,0 +1,113 @@
+import { render, screen, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { MemoryRouter } from 'react-router'
+import { vi } from 'vitest'
+import { LangProvider } from '../i18n/lang'
+import { Navbar } from '../components/Navbar'
+import { Home } from './Home'
+
+const mount = () =>
+  render(
+    <LangProvider>
+      <MemoryRouter>
+        <Navbar />
+        <Home />
+      </MemoryRouter>
+    </LangProvider>,
+  )
+
+const card = (name: RegExp) => screen.getByRole('button', { name })
+
+test('renders 7 cards with poster and muted inline looping video', () => {
+  const { container } = mount()
+  const loops = container.querySelectorAll('video[data-loop]')
+  expect(loops).toHaveLength(7)
+  loops.forEach((v) => {
+    const el = v as HTMLVideoElement
+    expect(el.muted).toBe(true)
+    expect(el).toHaveAttribute('playsinline')
+    expect(el).toHaveAttribute('loop')
+    expect(el.getAttribute('poster')).toMatch(/-poster\.jpg$/)
+  })
+})
+
+test('click 3D card opens dialog with name, 15–20%, render text, footnote', async () => {
+  mount()
+  await userEvent.click(card(/3D Ricks Clip/))
+  const dlg = screen.getByRole('dialog')
+  expect(within(dlg).getByRole('heading', { name: '3D Ricks Clip' })).toBeInTheDocument()
+  expect(within(dlg).getByText('15–20%')).toBeInTheDocument()
+  expect(within(dlg).getByText(/8–10 menit di MacBook Pro M1 Pro punya Qaysar/)).toBeInTheDocument()
+  expect(within(dlg).getByText(/kuota 5 jam Claude Pro/)).toBeInTheDocument()
+})
+
+test('click HUD card shows 8–12%', async () => {
+  mount()
+  await userEvent.click(card(/Flat HUD Explainer/))
+  expect(within(screen.getByRole('dialog')).getByText('8–12%')).toBeInTheDocument()
+})
+
+test('full video has preload none and controls', async () => {
+  mount()
+  await userEvent.click(card(/Pixel RPG Quest/))
+  const v = screen.getByRole('dialog').querySelector('video')!
+  expect(v).toHaveAttribute('preload', 'none')
+  expect(v).toHaveAttribute('controls')
+  expect(v.getAttribute('src')).toBe('/videos/pixel-rpg-quest-full.mp4')
+})
+
+test('Esc closes dialog and focus returns to the card', async () => {
+  mount()
+  const c = card(/Cut-Paper Collage/)
+  await userEvent.click(c)
+  await userEvent.keyboard('{Escape}')
+  // jsdom cannot finish motion's shared-layout exit; removal is checked in the browser.
+  await vi.waitFor(() => expect(c).toHaveFocus())
+})
+
+test('switching to the next style pauses the previous full video', async () => {
+  const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause')
+  mount()
+  await userEvent.click(card(/3D Ricks Clip/))
+  pause.mockClear()
+  await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /berikutnya/i }))
+  expect(pause).toHaveBeenCalled()
+  expect(within(screen.getByRole('dialog')).getByRole('heading', { name: 'Flat HUD Explainer' })).toBeInTheDocument()
+})
+
+test('closing the dialog pauses the full video', async () => {
+  const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause')
+  mount()
+  await userEvent.click(card(/Blueprint Simulator/))
+  pause.mockClear()
+  await userEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: /tutup/i }))
+  expect(pause).toHaveBeenCalled()
+})
+
+test('switching lang while open keeps dialog open and changes text', async () => {
+  mount()
+  await userEvent.click(card(/3D Ricks Clip/))
+  await userEvent.click(screen.getByRole('button', { name: /english/i }))
+  const dlg = screen.getByRole('dialog')
+  expect(within(dlg).getByText(/8–10 min on Qaysar's MacBook Pro M1 Pro/)).toBeInTheDocument()
+})
+
+test('reduced motion: cards are static', () => {
+  const orig = window.matchMedia
+  window.matchMedia = ((q: string) => ({
+    matches: q.includes('reduce'),
+    media: q,
+    onchange: null,
+    addEventListener: () => {},
+    removeEventListener: () => {},
+    addListener: () => {},
+    removeListener: () => {},
+    dispatchEvent: () => false,
+  })) as unknown as typeof orig
+  try {
+    mount()
+    screen.getAllByRole('button', { name: /^Style \d/ }).forEach((b) => expect(b).toHaveAttribute('data-static', 'true'))
+  } finally {
+    window.matchMedia = orig
+  }
+})

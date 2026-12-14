@@ -7,3 +7,28 @@ export const ui = {
   langSwitchTo: { id: 'Switch to English', en: 'Ganti ke Bahasa Indonesia' },
   github: { id: 'Repo GitHub (privat)', en: 'GitHub repo (private)' },
 } satisfies Record<string, I18n>
+
+export const homeUi = {
+  heroTitle: { id: 'Qaysar — workflow animasi AI di Beon', en: 'Qaysar — AI animation workflow at Beon' },
+  heroLines: [
+    { id: 'Halo, saya Qaysar.', en: "Hi, I'm Qaysar." },
+    { id: 'Satu brief, tujuh style animasi.', en: 'One brief, seven animation styles.' },
+    { id: 'Claude Code + Remotion, dibangun di Beon.', en: 'Claude Code + Remotion, built at Beon.' },
+  ],
+  bubbles: [
+    { id: 'halo!', en: 'hi!' },
+    { id: 'klik videonya!', en: 'click a video!' },
+    { id: 'render di M1 Pro, lho', en: 'rendered on an M1 Pro, btw' },
+    { id: '7 style, 1 brief', en: '7 styles, 1 brief' },
+  ],
+  hint: { id: 'Klik salah satu video', en: 'Click any video' },
+  loading: { id: 'memuat', en: 'loading' },
+  tokenLabel: { id: 'Perkiraan token', en: 'Estimated tokens' },
+  tokenNote: { id: 'perkiraan, kuota 5 jam Claude Pro', en: 'estimate, Claude Pro 5-hour quota' },
+  renderLabel: { id: 'Lama render (video ±60 dtk)', en: 'Render time (±60 s video)' },
+  renderValue: { id: '8–10 menit di MacBook Pro M1 Pro punya Qaysar', en: "8–10 min on Qaysar's MacBook Pro M1 Pro" },
+  close: { id: 'Tutup', en: 'Close' },
+  prev: { id: 'Style sebelumnya', en: 'Previous style' },
+  next: { id: 'Style berikutnya', en: 'Next style' },
+  styleWord: { id: 'Style', en: 'Style' },
+} satisfies Record<string, I18n | I18n[]>
