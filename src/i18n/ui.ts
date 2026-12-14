@@ -22,6 +22,14 @@ export const homeUi = {
     { id: 'render di M1 Pro, lho', en: 'rendered on an M1 Pro, btw' },
     { id: '7 style, 1 brief', en: '7 styles, 1 brief' },
   ],
+  // rapid clicks on the avatar: index by how wound up it gets
+  combo: [
+    { id: 'eh, eh!', en: 'hey, hey!' },
+    { id: 'geli tau!', en: 'that tickles!' },
+    { id: 'pusiiing…', en: 'so dizzy…' },
+  ],
+  calmDown: { id: 'udah ah, klik videonya aja', en: 'okay, go click a video' },
+  nudge: { id: 'psst… klik aku', en: 'psst… click me' },
   hint: { id: 'Klik salah satu video', en: 'Click any video' },
   loading: { id: 'memuat', en: 'loading' },
   tokenLabel: { id: 'Perkiraan token', en: 'Estimated tokens' },
