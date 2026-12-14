@@ -169,7 +169,7 @@ export function WindowCarousel(p: Props) {
                   >
                     <div className="relative flex items-center px-3.5" style={{ height: TITLE_H }}>
                       <TrafficLights onClose={p.onClose} onFull={p.onFull} />
-                      <span className="pointer-events-none absolute inset-x-0 text-center text-[12px] font-medium text-black/50">
+                      <span className="pointer-events-none absolute inset-x-0 truncate px-[68px] text-center text-[12px] font-medium text-black/50">
                         {p.title}
                       </span>
                     </div>

@@ -18,7 +18,6 @@ export function BrandDetail({ id, onClose, onNavigate }: Props) {
   const { w, h } = useWindowBox(4 / 5, 0.4, 440)
   const cur = brands.findIndex((x) => x.id === id)
   const b = cur >= 0 ? brands[cur] : null
-  const no = (i: number) => String(i + 1).padStart(2, '0')
 
   return (
     <Dialog
@@ -41,7 +40,7 @@ export function BrandDetail({ id, onClose, onNavigate }: Props) {
             h={h}
             layoutId={(i) => `brand-${brands[i].id}`}
             label={(i) => brands[i].name}
-            title={`${no(cur)} · ${b.name}`}
+            title={b.name}
             active={<BrandArt b={b} big />}
             thumb={(i) => <BrandArt b={brands[i]} big />}
             prevLabel={t(brandUi.prev)}
@@ -56,7 +55,7 @@ export function BrandDetail({ id, onClose, onNavigate }: Props) {
             className="mt-4 flex w-full max-w-[620px] flex-col items-center px-4 text-center"
           >
             <p className="text-[12px] font-medium tracking-[0.08em] text-[#86868b] uppercase">
-              Brand {no(cur)} / {no(brands.length - 1)}
+              Brand
             </p>
             <h2 id="brand-title" className="mt-1 text-[28px] leading-tight font-semibold tracking-[-0.03em] text-[#1d1d1f] sm:text-[32px]">
               {b.name}
