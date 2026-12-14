@@ -2,65 +2,98 @@ import { motion } from 'motion/react'
 import { brands } from '../../data/brands'
 import type { BrandId } from '../../data/types'
 import { Dialog } from '../../components/Dialog'
+import { WindowCarousel, useWindowBox } from '../../components/WindowCarousel'
 import { useLang } from '../../i18n/lang'
 import { brandUi } from '../../i18n/ui'
+import { BrandArt } from './brandLook'
 
-export function BrandDetail({ id, onClose }: { id: BrandId | null; onClose(): void }) {
+interface Props {
+  id: BrandId | null
+  onClose(): void
+  onNavigate(id: BrandId): void
+}
+
+export function BrandDetail({ id, onClose, onNavigate }: Props) {
   const { t } = useLang()
-  const b = brands.find((x) => x.id === id)
+  const { w, h } = useWindowBox(4 / 5, 0.4, 440)
+  const cur = brands.findIndex((x) => x.id === id)
+  const b = cur >= 0 ? brands[cur] : null
+  const no = (i: number) => String(i + 1).padStart(2, '0')
+
   return (
-    <Dialog open={!!b} onClose={onClose} labelledBy="brand-title" closeLabel={t(brandUi.close)} className="max-w-2xl">
+    <Dialog
+      open={!!b}
+      onClose={onClose}
+      labelledBy="brand-title"
+      closeLabel={t(brandUi.close)}
+      backdrop="light"
+      hideClose
+      className="max-w-none"
+    >
       {b && (
-        <motion.div
-          layoutId={`brand-${b.id}`}
-          className="max-h-[88dvh] overflow-y-auto rounded-3xl bg-card p-6 shadow-2xl sm:p-8"
-        >
-          <div className="flex items-center gap-4">
-            <img src={b.logo} alt="" className="h-14 w-28 object-contain" />
-            <div>
-              <h2 id="brand-title" className="font-heading text-2xl font-medium sm:text-3xl">
-                {b.name}
-              </h2>
-              <p className="text-muted-foreground">{t(b.about)}</p>
-            </div>
-          </div>
+        <div className="flex max-h-[calc(100dvh-24px)] flex-col items-center overflow-x-hidden overflow-y-auto py-2">
+          <WindowCarousel
+            count={brands.length}
+            cur={cur}
+            onSelect={(i) => onNavigate(brands[i].id)}
+            onClose={onClose}
+            w={w}
+            h={h}
+            layoutId={(i) => `brand-${brands[i].id}`}
+            label={(i) => brands[i].name}
+            title={`${no(cur)} · ${b.name}`}
+            active={<BrandArt b={b} big />}
+            thumb={(i) => <BrandArt b={brands[i]} big />}
+            prevLabel={t(brandUi.prev)}
+            nextLabel={t(brandUi.next)}
+          />
+
           <motion.div
+            key={b.id}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15 }}
-            className="mt-6 grid gap-6"
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-4 flex w-full max-w-[620px] flex-col items-center px-4 text-center"
           >
-            <section>
-              <h3 className="mb-2 font-medium tabular-nums text-sm text-muted-foreground">{t(brandUi.palette)}</h3>
-              <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                {b.palette.map((p) => (
-                  <li key={p.hex} className="overflow-hidden rounded-xl ring-1 ring-border">
-                    <span className="block h-14" style={{ background: p.hex }} />
-                    <span className="block px-2 py-1.5 text-xs">
-                      <span className="block font-medium">{p.name}</span>
-                      <span className="font-mono text-muted-foreground">{p.hex}</span>
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </section>
-            <section>
-              <h3 className="mb-1 font-medium tabular-nums text-sm text-muted-foreground">{t(brandUi.talent)}</h3>
-              <p>{t(b.talent)}</p>
-            </section>
-            <section>
-              <h3 className="mb-2 font-medium tabular-nums text-sm text-muted-foreground">{t(brandUi.rules)}</h3>
-              <ol className="grid gap-2">
-                {b.rules.map((r, i) => (
-                  <li key={i} className="flex gap-3 rounded-xl bg-muted/70 p-3">
-                    <span className="font-medium tabular-nums text-accent">{i + 1}</span>
-                    <span>{t(r)}</span>
-                  </li>
-                ))}
-              </ol>
-            </section>
+            <p className="text-[12px] font-medium tracking-[0.08em] text-[#86868b] uppercase">
+              Brand {no(cur)} / {no(brands.length - 1)}
+            </p>
+            <h2 id="brand-title" className="mt-1 text-[28px] leading-tight font-semibold tracking-[-0.03em] text-[#1d1d1f] sm:text-[32px]">
+              {b.name}
+            </h2>
+            <p className="mt-1 text-[15px] text-[#6e6e73]">{t(b.about)}</p>
+
+            {/* palette */}
+            <ul className="mt-6 grid w-full grid-cols-4" aria-label={t(brandUi.palette)}>
+              {b.palette.map((p) => (
+                <li key={p.hex} className="flex flex-col items-center">
+                  <span className="size-9 rounded-full ring-1 ring-black/10" style={{ background: p.hex }} />
+                  <span className="mt-2 text-[12px] text-[#1d1d1f]">{p.name}</span>
+                  <span className="font-mono text-[11px] text-[#86868b]">{p.hex}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* talent + rules */}
+            <div className="mt-6 grid w-full gap-5 text-left sm:grid-cols-2 sm:gap-8">
+              <section>
+                <h3 className="text-[12px] text-[#86868b]">{t(brandUi.talent)}</h3>
+                <p className="mt-1 text-[14px] leading-relaxed text-[#1d1d1f]">{t(b.talent)}</p>
+              </section>
+              <section>
+                <h3 className="text-[12px] text-[#86868b]">{t(brandUi.rules)}</h3>
+                <ol className="mt-1 grid gap-1">
+                  {b.rules.map((r, i) => (
+                    <li key={i} className="flex gap-2 text-[14px] leading-relaxed text-[#1d1d1f]">
+                      <span className="text-[#86868b] tabular-nums">{i + 1}.</span>
+                      <span>{t(r)}</span>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            </div>
           </motion.div>
-        </motion.div>
+        </div>
       )}
     </Dialog>
   )

@@ -50,3 +50,13 @@ test('Esc closes detail and focus returns', async () => {
   await userEvent.keyboard('{Escape}')
   expect(b).toHaveFocus()
 })
+
+test('detail is a window carousel: clicking a neighbour brand switches to it', async () => {
+  mount()
+  await userEvent.click(screen.getByRole('button', { name: /Jagoan Hosting/ }))
+  const dlg = screen.getByRole('dialog')
+  await userEvent.click(within(dlg).getByRole('button', { name: 'Mebiso' }))
+  expect(within(dlg).getByRole('heading', { name: 'Mebiso' })).toBeInTheDocument()
+  await userEvent.click(within(dlg).getByRole('button', { name: /brand berikutnya/i }))
+  expect(within(dlg).getByRole('heading', { name: 'Ngalup.co' })).toBeInTheDocument()
+})

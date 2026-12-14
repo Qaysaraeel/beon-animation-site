@@ -54,6 +54,8 @@ export const brandUi = {
   talent: { id: 'Talent', en: 'Talent' },
   rules: { id: 'Aturan konsep', en: 'Concept rules' },
   close: { id: 'Tutup', en: 'Close' },
+  prev: { id: 'Brand sebelumnya', en: 'Previous brand' },
+  next: { id: 'Brand berikutnya', en: 'Next brand' },
 } satisfies Record<string, I18n>
 
 export const docsUi = {

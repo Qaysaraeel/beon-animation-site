@@ -23,7 +23,7 @@ export function Brand() {
         </div>
         <p className="font-medium tabular-nums text-xs text-muted-foreground">{t(brandUi.hint)}</p>
       </section>
-      <BrandDetail id={open} onClose={() => setOpen(null)} />
+      <BrandDetail id={open} onClose={() => setOpen(null)} onNavigate={setOpen} />
     </LayoutGroup>
   )
 }
