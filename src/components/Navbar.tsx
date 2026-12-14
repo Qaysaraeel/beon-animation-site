@@ -15,12 +15,12 @@ export function Navbar() {
   const { lang, setLang, t } = useLang()
   const next = lang === 'id' ? 'en' : 'id'
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-3 p-3 sm:p-5">
+    <header className="fixed inset-x-0 top-0 z-40 flex items-center justify-between gap-2 p-2.5 sm:gap-3 sm:p-5">
       <nav
         aria-label="Main"
         className="flex items-center gap-1 rounded-2xl border border-border bg-card/80 p-1 shadow-sm backdrop-blur"
       >
-        <span className="px-2 font-pixel text-sm text-foreground" aria-hidden>
+        <span className="hidden px-2 font-pixel text-sm text-foreground sm:inline" aria-hidden>
           qay.
         </span>
         {links.map((l) => (
@@ -28,7 +28,7 @@ export function Navbar() {
             key={l.to}
             to={l.to}
             end={l.to === '/'}
-            className="relative rounded-xl px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+            className="relative rounded-xl px-2.5 py-2 text-[13px] sm:px-3 sm:text-sm text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-foreground"
           >
             {({ isActive }) => (
               <>
@@ -45,12 +45,12 @@ export function Navbar() {
           </NavLink>
         ))}
       </nav>
-      <div className="flex items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <button
           type="button"
           onClick={() => setLang(next)}
           aria-label={t(ui.langSwitchTo)}
-          className="min-h-11 cursor-pointer rounded-xl border border-border bg-card/80 px-3 text-sm font-medium backdrop-blur transition-colors hover:bg-muted"
+          className="min-h-11 min-w-11 cursor-pointer rounded-xl border border-border bg-card/80 px-2 text-sm font-medium backdrop-blur transition-colors hover:bg-muted"
         >
           {next.toUpperCase()}
         </button>

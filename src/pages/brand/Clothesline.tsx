@@ -114,7 +114,7 @@ export function Clothesline({ open, onOpen }: { open: BrandId | null; onOpen(id:
   }, [raw, still])
 
   return (
-    <div className="relative h-[460px] w-full sm:h-[520px]">
+    <div className="relative h-[340px] w-full sm:h-[520px]">
       <svg
         data-rope
         aria-hidden
