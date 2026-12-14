@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router'
+import { Roll } from './Roll'
 import { motion } from 'motion/react'
 import { useLang } from '../i18n/lang'
 import { ui } from '../i18n/ui'
@@ -29,7 +30,7 @@ export function Navbar() {
             key={l.to}
             to={l.to}
             end={l.to === '/'}
-            className="relative rounded-md px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-black/[0.03] hover:text-foreground aria-[current=page]:text-foreground sm:px-2.5 sm:text-sm"
+            className="group relative rounded-md px-2 py-1.5 text-[13px] text-muted-foreground transition-colors hover:bg-black/[0.03] hover:text-foreground aria-[current=page]:text-foreground sm:px-2.5 sm:text-sm"
           >
             {({ isActive }) => (
               <>
@@ -44,7 +45,7 @@ export function Navbar() {
                   <small aria-hidden className="text-[9px] leading-none tabular-nums">
                     {i + 1}
                   </small>
-                  {t(l.label)}
+                  <Roll text={t(l.label)} />
                 </span>
               </>
             )}
