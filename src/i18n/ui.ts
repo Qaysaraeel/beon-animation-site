@@ -42,3 +42,13 @@ export const brandUi = {
   rules: { id: 'Aturan konsep', en: 'Concept rules' },
   close: { id: 'Tutup', en: 'Close' },
 } satisfies Record<string, I18n>
+
+export const docsUi = {
+  title: { id: 'Dokumentasi', en: 'Docs' },
+  sub: { id: 'Dari naskah sampai video jadi, dalam 4 langkah.', en: 'From script to finished video, in 4 steps.' },
+  copy: { id: 'Salin', en: 'Copy' },
+  copied: { id: 'Tersalin!', en: 'Copied!' },
+  claudeSends: { id: 'Claude kirim', en: 'Claude sends' },
+  youReply: { id: 'Anda balas', en: 'You reply' },
+  stage: { id: 'Tahap', en: 'Stage' },
+} satisfies Record<string, I18n>
