@@ -9,6 +9,10 @@ interface Props {
   closeLabel: string
   children: ReactNode
   className?: string
+  /** 'dark' dims the page; 'light' frosts it (Apple-style sheet) */
+  backdrop?: 'dark' | 'light'
+  /** hide the built-in × when the content has its own close control */
+  hideClose?: boolean
 }
 
 const FOCUSABLE = 'a[href], button:not([disabled]), video[controls], [tabindex]:not([tabindex="-1"])'
@@ -39,7 +43,7 @@ export function Dialog(props: Props) {
   return createPortal(<AnimatePresence>{props.open && <Inner {...props} />}</AnimatePresence>, document.body)
 }
 
-function Inner({ onClose, labelledBy, closeLabel, children, className = '' }: Props) {
+function Inner({ onClose, labelledBy, closeLabel, children, className = '', backdrop = 'dark', hideClose }: Props) {
   const panel = useRef<HTMLDivElement>(null)
   const onCloseRef = useRef(onClose)
   onCloseRef.current = onClose
@@ -80,7 +84,7 @@ function Inner({ onClose, labelledBy, closeLabel, children, className = '' }: Pr
     <div className="fixed inset-0 z-50 grid place-items-center p-3 sm:p-6">
       <motion.div
         data-testid="dialog-backdrop"
-        className="absolute inset-0 bg-primary/40 backdrop-blur-sm"
+        className={`absolute inset-0 ${backdrop === 'light' ? 'bg-[#f5f5f7]/75 backdrop-blur-2xl backdrop-saturate-150' : 'bg-primary/40 backdrop-blur-sm'}`}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0, transition: { duration: 0.15 } }}
@@ -93,7 +97,7 @@ function Inner({ onClose, labelledBy, closeLabel, children, className = '' }: Pr
         aria-labelledby={labelledBy}
         className={`relative max-h-full w-full ${className}`}
       >
-        <button
+        {!hideClose && <button
           type="button"
           onClick={() => onCloseRef.current()}
           aria-label={closeLabel}
@@ -102,7 +106,7 @@ function Inner({ onClose, labelledBy, closeLabel, children, className = '' }: Pr
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
             <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
           </svg>
-        </button>
+        </button>}
         {children}
       </div>
     </div>

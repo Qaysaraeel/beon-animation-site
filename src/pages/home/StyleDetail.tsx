@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { motion, useIsPresent } from 'motion/react'
 import { styles } from '../../data/styles'
 import type { StyleId } from '../../data/types'
@@ -10,6 +10,47 @@ interface Props {
   id: StyleId | null
   onClose(): void
   onNavigate(id: StyleId): void
+}
+
+const N = styles.length
+const TITLE_H = 34
+const GAP = 22
+const SCALES = [1, 0.8, 0.66, 0.55]
+
+/** Shortest signed distance on the ring, so the carousel wraps around. */
+const ringOffset = (i: number, cur: number) => {
+  let o = i - cur
+  if (o > N / 2) o -= N
+  if (o < -N / 2) o += N
+  return o
+}
+
+/** x of a card centre at offset o, packing scaled neighbours edge to edge. */
+const xAt = (o: number, w: number) => {
+  let x = 0
+  for (let k = 1; k <= Math.abs(o); k++) x += (SCALES[k - 1] * w) / 2 + GAP + (SCALES[k] * w) / 2
+  return Math.sign(o) * x
+}
+
+function useWindowSize() {
+  const calc = () => {
+    const vh = window.innerHeight
+    const vw = window.innerWidth
+    let h = Math.min(vh * 0.56, 620) - TITLE_H
+    let w = (h * 9) / 16
+    if (w > vw * 0.66) {
+      w = vw * 0.66
+      h = (w * 16) / 9
+    }
+    return { w, h }
+  }
+  const [s, setS] = useState(calc)
+  useEffect(() => {
+    const on = () => setS(calc())
+    window.addEventListener('resize', on)
+    return () => window.removeEventListener('resize', on)
+  }, [])
+  return s
 }
 
 function FullVideo({ src, poster }: { src: string; poster: string }) {
@@ -28,21 +69,49 @@ function FullVideo({ src, poster }: { src: string; poster: string }) {
   return (
     <video
       ref={ref}
+      data-full
       src={src}
       poster={poster}
       preload="none"
       controls
       playsInline
-      className="h-full w-full bg-primary object-contain"
+      className="h-full w-full bg-black object-cover"
     />
+  )
+}
+
+function TrafficLights({ onClose, onFull }: { onClose(): void; onFull(): void }) {
+  const { t } = useLang()
+  const dot = 'group/d grid size-3 cursor-pointer place-items-center rounded-full ring-1 ring-black/10'
+  const glyph = 'size-2 opacity-0 transition-opacity group-hover/l:opacity-100'
+  return (
+    <div className="group/l flex items-center gap-2">
+      <button type="button" aria-label={t(homeUi.close)} onClick={onClose} className={`${dot} bg-[#ff5f57]`}>
+        <svg viewBox="0 0 8 8" className={glyph} aria-hidden>
+          <path d="M2 2l4 4M6 2L2 6" stroke="#4d0000" strokeWidth="1.2" />
+        </svg>
+      </button>
+      <button type="button" aria-label={t(homeUi.minimize)} onClick={onClose} className={`${dot} bg-[#febc2e]`}>
+        <svg viewBox="0 0 8 8" className={glyph} aria-hidden>
+          <path d="M1.5 4h5" stroke="#5a3a00" strokeWidth="1.2" />
+        </svg>
+      </button>
+      <button type="button" aria-label={t(homeUi.fullscreen)} onClick={onFull} className={`${dot} bg-[#28c840]`}>
+        <svg viewBox="0 0 8 8" className={glyph} aria-hidden>
+          <path d="M2 5.5V2h3.5zM6 2.5V6H2.5z" fill="#0a4a12" />
+        </svg>
+      </button>
+    </div>
   )
 }
 
 export function StyleDetail({ id, onClose, onNavigate }: Props) {
   const { t } = useLang()
-  const i = styles.findIndex((s) => s.id === id)
-  const s = i >= 0 ? styles[i] : null
-  const go = (d: number) => onNavigate(styles[(i + d + styles.length) % styles.length].id)
+  const { w, h } = useWindowSize()
+  const cur = styles.findIndex((s) => s.id === id)
+  const s = cur >= 0 ? styles[cur] : null
+  const go = (d: number) => onNavigate(styles[(cur + d + N) % N].id)
+  const windowRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!s) return
@@ -55,61 +124,149 @@ export function StyleDetail({ id, onClose, onNavigate }: Props) {
     return () => document.removeEventListener('keydown', onKey)
   })
 
+  const fullscreen = () => {
+    const v = windowRef.current?.querySelector('video') as
+      | (HTMLVideoElement & { webkitEnterFullscreen?: () => void })
+      | null
+    if (!v) return
+    if (v.requestFullscreen) v.requestFullscreen().catch(() => v.webkitEnterFullscreen?.())
+    else v.webkitEnterFullscreen?.()
+  }
+
+  const spring = { type: 'spring', stiffness: 260, damping: 32 } as const
+
   return (
-    <Dialog open={!!s} onClose={onClose} labelledBy="style-title" closeLabel={t(homeUi.close)} className="max-w-4xl">
+    <Dialog
+      open={!!s}
+      onClose={onClose}
+      labelledBy="style-title"
+      closeLabel={t(homeUi.close)}
+      backdrop="light"
+      hideClose
+      className="max-w-none"
+    >
       {s && (
-        <div className="flex max-h-[90dvh] flex-col gap-4 rounded-3xl bg-card p-3 shadow-2xl sm:flex-row sm:gap-6 sm:p-4">
+        <div className="flex flex-col items-center">
+          {/* carousel */}
           <motion.div
-            layoutId={`card-${s.id}`}
-            className="mx-auto aspect-[9/16] h-[52dvh] shrink-0 overflow-hidden rounded-2xl sm:h-[78dvh] sm:max-h-[720px]"
+            className="relative w-screen touch-pan-y"
+            style={{ height: h + TITLE_H }}
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.25}
+            onDragEnd={(_, info) => {
+              if (info.offset.x < -60 || info.velocity.x < -400) go(1)
+              else if (info.offset.x > 60 || info.velocity.x > 400) go(-1)
+            }}
           >
-            <FullVideo key={s.id} src={s.fullSrc} poster={s.poster} />
+            {styles.map((st, i) => {
+              const o = ringOffset(i, cur)
+              const a = Math.abs(o)
+              if (a > 3) return null
+              const active = o === 0
+              return (
+                <motion.div
+                  key={st.id}
+                  className="absolute top-0 left-1/2"
+                  style={{ width: w, marginLeft: -w / 2, zIndex: 10 - a }}
+                  initial={false}
+                  animate={{
+                    x: xAt(o, w),
+                    scale: SCALES[a],
+                    opacity: a === 0 ? 1 : a === 1 ? 0.75 : a === 2 ? 0.4 : 0,
+                  }}
+                  transition={spring}
+                >
+                  {active ? (
+                    <motion.div
+                      ref={windowRef}
+                      layoutId={`card-${st.id}`}
+                      className="overflow-hidden rounded-[22px] bg-white/80 shadow-[0_30px_80px_-20px_rgba(15,23,42,0.45),0_0_0_1px_rgba(0,0,0,0.08)] backdrop-blur-xl"
+                    >
+                      <div className="relative flex items-center px-3.5" style={{ height: TITLE_H }}>
+                        <TrafficLights onClose={onClose} onFull={fullscreen} />
+                        <span className="pointer-events-none absolute inset-x-0 text-center text-[12px] font-medium text-black/50">
+                          {String(st.no).padStart(2, '0')} · {st.group}
+                        </span>
+                      </div>
+                      <div style={{ height: h }}>
+                        <FullVideo key={st.id} src={st.fullSrc} poster={st.poster} />
+                      </div>
+                    </motion.div>
+                  ) : (
+                    <button
+                      type="button"
+                      tabIndex={a === 1 ? 0 : -1}
+                      aria-label={st.name}
+                      onClick={() => onNavigate(st.id)}
+                      className="block w-full cursor-pointer overflow-hidden rounded-[22px] shadow-[0_20px_50px_-20px_rgba(15,23,42,0.35)] ring-1 ring-black/5"
+                      style={{ marginTop: TITLE_H / 2 }}
+                    >
+                      <img src={st.poster} alt="" draggable={false} className="block w-full object-cover" style={{ height: h }} />
+                    </button>
+                  )}
+                </motion.div>
+              )
+            })}
           </motion.div>
+
+          {/* info under the window */}
           <motion.div
             key={s.id}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.12, duration: 0.3 }}
-            className="flex min-w-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-1 sm:py-4 sm:pr-4"
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-6 flex w-full max-w-xl flex-col items-center px-5 text-center"
           >
-            <div className="flex items-center gap-2 font-medium tabular-nums text-sm text-muted-foreground">
-              <span>{String(s.no).padStart(2, '0')}</span>
-              <span className="rounded-md bg-muted px-2 py-0.5 text-foreground">{s.group}</span>
-            </div>
-            <h2 id="style-title" className="font-heading text-3xl font-medium tracking-tight sm:text-4xl">
+            <h2 id="style-title" className="text-[28px] leading-tight font-semibold tracking-[-0.03em] text-[#1d1d1f] sm:text-[34px]">
               {s.name}
             </h2>
-            <p className="text-muted-foreground">{t(s.tagline)}</p>
-            <dl className="grid gap-3">
-              <div className="rounded-2xl bg-muted/70 p-4">
-                <dt className="text-sm text-muted-foreground">{t(homeUi.tokenLabel)}</dt>
-                <dd className="font-heading text-3xl font-medium">{`${s.tokenPct[0]}–${s.tokenPct[1]}%`}</dd>
-                <dd className="text-xs text-muted-foreground">{t(homeUi.tokenNote)}</dd>
+            <p className="mt-1.5 text-[15px] text-[#6e6e73] sm:text-[17px]">{t(s.tagline)}</p>
+            <dl className="mt-5 grid w-full grid-cols-2 divide-x divide-black/10">
+              <div className="px-3">
+                <dd className="text-[22px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[26px]">{`${s.tokenPct[0]}–${s.tokenPct[1]}%`}</dd>
+                <dt className="mt-0.5 text-[12px] text-[#6e6e73] sm:text-[13px]">{t(homeUi.tokenNote)}</dt>
               </div>
-              <div className="rounded-2xl bg-muted/70 p-4">
-                <dt className="text-sm text-muted-foreground">{t(homeUi.renderLabel)}</dt>
-                <dd className="font-medium">{t(homeUi.renderValue)}</dd>
+              <div className="px-3">
+                <dd className="text-[22px] font-semibold tracking-[-0.02em] text-[#1d1d1f] sm:text-[26px]">{t(homeUi.renderBig)}</dd>
+                <dt className="mt-0.5 text-[12px] text-[#6e6e73] sm:text-[13px]">{t(homeUi.renderSub)}</dt>
               </div>
             </dl>
-            <div className="mt-auto flex gap-2">
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                aria-label={t(homeUi.prev)}
-                className="min-h-11 flex-1 cursor-pointer rounded-xl border border-border px-4 transition-colors hover:bg-muted"
-              >
-                ←
-              </button>
-              <button
-                type="button"
-                onClick={() => go(1)}
-                aria-label={t(homeUi.next)}
-                className="min-h-11 flex-1 cursor-pointer rounded-xl bg-primary px-4 text-on-primary transition-opacity hover:opacity-90"
-              >
-                →
-              </button>
-            </div>
           </motion.div>
+
+          {/* pager */}
+          <div className="mt-6 flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label={t(homeUi.prev)}
+              className="grid size-9 cursor-pointer place-items-center rounded-full bg-black/[0.06] text-[#1d1d1f] transition-colors hover:bg-black/10"
+            >
+              <svg viewBox="0 0 16 16" className="size-4" aria-hidden>
+                <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <div className="flex items-center gap-1.5" aria-hidden>
+              {styles.map((st, i) => (
+                <motion.span
+                  key={st.id}
+                  className="h-1.5 rounded-full bg-black/20"
+                  animate={{ width: i === cur ? 20 : 6, backgroundColor: i === cur ? '#1d1d1f' : 'rgba(0,0,0,0.2)' }}
+                  transition={spring}
+                />
+              ))}
+            </div>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label={t(homeUi.next)}
+              className="grid size-9 cursor-pointer place-items-center rounded-full bg-black/[0.06] text-[#1d1d1f] transition-colors hover:bg-black/10"
+            >
+              <svg viewBox="0 0 16 16" className="size-4" aria-hidden>
+                <path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
         </div>
       )}
     </Dialog>
