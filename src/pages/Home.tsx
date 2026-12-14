@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { AnimatePresence, LayoutGroup, motion } from 'motion/react'
 import type { StyleId } from '../data/types'
-import { PixelAvatar } from '../avatar/PixelAvatar'
+import { AvatarSlot } from '../avatar/GlidingAvatar'
 import { useLang } from '../i18n/lang'
 import { homeUi } from '../i18n/ui'
 import { FloatingCards } from './home/FloatingCards'
@@ -42,13 +42,7 @@ export function Home() {
             {t(bubbles[bubble])}
           </motion.span>
         </AnimatePresence>
-        <motion.span
-          className="block"
-          whileHover={still ? undefined : { rotate: [0, -4, 4, 0], transition: { duration: 0.5 } }}
-          whileTap={{ scale: 0.94 }}
-        >
-          <PixelAvatar size={size} />
-        </motion.span>
+        <AvatarSlot size={size} />
       </button>
   )
 

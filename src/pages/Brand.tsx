@@ -1,3 +1,4 @@
+import { AvatarSlot } from '../avatar/GlidingAvatar'
 import { useState } from 'react'
 import { LayoutGroup } from 'motion/react'
 import type { BrandId } from '../data/types'
@@ -11,7 +12,10 @@ export function Brand() {
   const [open, setOpen] = useState<BrandId | null>(null)
   return (
     <LayoutGroup>
-      <section className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col items-center px-4 pt-28 sm:pt-32">
+      <section className="mx-auto flex min-h-dvh w-full max-w-6xl flex-col items-center px-4 pt-20 sm:pt-24">
+        <div className="mb-3 flex justify-center">
+          <AvatarSlot size={72} />
+        </div>
         <h1 className="font-heading text-4xl font-medium tracking-tight sm:text-5xl">{t(brandUi.title)}</h1>
         <p className="mt-2 text-center text-muted-foreground">{t(brandUi.sub)}</p>
         <div className="mt-10 w-full">
