@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { docSteps } from '../../data/docs'
 import { useLang } from '../../i18n/lang'
-import { CopyButton } from './CopyButton'
+import { CodeBlock } from './CodeBlock'
 import { StageTimeline } from './StageTimeline'
 
 const EASE = [0.32, 0.72, 0, 1] as const
@@ -48,14 +48,8 @@ export function Stepper() {
                   <div className="pr-5 pb-6 pl-[60px] sm:pr-6 sm:pl-[64px]">
                     <p className="text-[15px] leading-relaxed text-[#6e6e73]">{t(s.body)}</p>
                     {s.example && (
-                      <div className="mt-4 rounded-xl bg-[#f5f5f7]">
-                        <div className="flex items-center justify-between gap-2 px-4 pt-2.5">
-                          <span className="text-[12px] text-[#86868b]">{s.example.kind === 'folder' ? 'folder' : 'prompt'}</span>
-                          <CopyButton text={s.example.text} />
-                        </div>
-                        <pre className="overflow-x-auto px-4 pt-1 pb-4 font-mono text-[12px] leading-relaxed whitespace-pre text-[#1d1d1f] sm:text-[13px]">
-                          <code>{s.example.text}</code>
-                        </pre>
+                      <div className="mt-4">
+                        <CodeBlock label={s.example.kind === 'folder' ? 'folder' : 'prompt'} text={s.example.text} />
                       </div>
                     )}
                     {s.no === 3 && <StageTimeline />}

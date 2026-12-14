@@ -1,4 +1,4 @@
-import type { DocStep, Stage } from './types'
+import type { DocStep, I18n, Stage } from './types'
 
 // Condensed from Beon Animation/docs/PANDUAN.md sections 1–4.
 export const docSteps: DocStep[] = [
@@ -85,3 +85,60 @@ export const stages: Stage[] = [
     youReply: { id: '"render"', en: '"render"' },
   },
 ]
+
+// From Beon Animation/README.md "Kebutuhan awal" + studio/package.json.
+export interface SetupItem {
+  name: string
+  version: I18n
+  use: I18n
+  optional?: boolean
+}
+export const setupItems: SetupItem[] = [
+  {
+    name: 'Claude Code',
+    version: { id: 'terbaru', en: 'latest' },
+    use: { id: 'Menjalankan skill dan menulis animasi. CLI, desktop app, atau VS Code.', en: 'Runs the skills and writes the animation. CLI, desktop app or VS Code.' },
+  },
+  {
+    name: 'Plugin superpowers',
+    version: { id: 'marketplace resmi', en: 'official marketplace' },
+    use: { id: 'Memahami brief dan brainstorming konsep. Ditawarkan otomatis saat repo dibuka.', en: 'Reads the brief and brainstorms concepts. Offered automatically when the repo opens.' },
+  },
+  {
+    name: 'Node.js',
+    version: { id: '≥ 20', en: '≥ 20' },
+    use: { id: 'Menjalankan Remotion Studio dan render.', en: 'Runs Remotion Studio and renders.' },
+  },
+  {
+    name: 'Remotion',
+    version: { id: '4.0', en: '4.0' },
+    use: { id: 'Mesin animasi (React + SVG / three.js). Terpasang lewat npm install.', en: 'The animation engine (React + SVG / three.js). Comes with npm install.' },
+  },
+  {
+    name: 'ffmpeg',
+    version: { id: '≥ 6', en: '≥ 6' },
+    use: { id: 'Cek hasil render: ffprobe dan contact sheet.', en: 'Checks renders: ffprobe and contact sheets.' },
+  },
+  {
+    name: 'Google Drive tim',
+    version: { id: 'akses', en: 'access' },
+    use: { id: 'Menyimpan dan mengambil video final.', en: 'Stores and shares the final videos.' },
+  },
+  {
+    name: 'Python 3',
+    version: { id: 'opsional', en: 'optional' },
+    use: { id: 'Script alat di contoh-style/*/tools/.', en: 'Helper scripts in contoh-style/*/tools/.' },
+    optional: true,
+  },
+  {
+    name: 'whisper-cli',
+    version: { id: 'opsional', en: 'optional' },
+    use: { id: 'Transkrip voice over per kata.', en: 'Word-level voice-over transcripts.' },
+    optional: true,
+  },
+]
+
+export const installCmd = `git clone <url-repo-privat> "Beon Animation"
+cd "Beon Animation/studio" && npm install
+cd .. && claude
+npm --prefix studio run studio   # http://localhost:3100`

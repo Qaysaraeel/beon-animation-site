@@ -66,4 +66,16 @@ export const docsUi = {
   claudeSends: { id: 'Claude kirim', en: 'Claude sends' },
   youReply: { id: 'Anda balas', en: 'You reply' },
   stage: { id: 'Tahap', en: 'Stage' },
+  setupEyebrow: { id: 'Persiapan', en: 'Setup' },
+  setupTitle: { id: 'Yang perlu disiapkan', en: 'What you need' },
+  installTitle: { id: 'Instalasi', en: 'Install' },
+  skillsTitle: { id: 'Skill yang langsung aktif', en: 'Skills that load on their own' },
+  skillsNote: {
+    id: 'Ada di .claude/skills/ dan aktif otomatis saat Claude Code dibuka di root repo. Tidak perlu instal terpisah.',
+    en: 'They live in .claude/skills/ and load automatically when Claude Code opens at the repo root. Nothing extra to install.',
+  },
+  skillsStyle: { id: '7 skill style', en: '7 style skills' },
+  skillsBrand: { id: '3 skill brand', en: '3 brand skills' },
+  flowEyebrow: { id: 'Alur kerja', en: 'Workflow' },
+  flowTitle: { id: 'Dari naskah ke video', en: 'From script to video' },
 } satisfies Record<string, I18n>
