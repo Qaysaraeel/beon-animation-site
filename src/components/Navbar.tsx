@@ -24,7 +24,7 @@ export function Navbar() {
         <NavLink to="/" aria-label="Qaysar" className="hidden py-1 sm:inline-flex">
           <Logo />
         </NavLink>
-        {links.map((l) => (
+        {links.map((l, i) => (
           <NavLink
             key={l.to}
             to={l.to}
@@ -41,9 +41,9 @@ export function Navbar() {
                   />
                 )}
                 <span className="relative inline-flex items-center gap-1.5">
-                  <svg viewBox="0 0 8 8" className="size-2 opacity-50" aria-hidden>
-                    <path d="M2.5 1.5 5 4 2.5 6.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-                  </svg>
+                  <small aria-hidden className="text-[9px] leading-none tabular-nums">
+                    {i + 1}
+                  </small>
                   {t(l.label)}
                 </span>
               </>
