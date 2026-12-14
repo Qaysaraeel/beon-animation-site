@@ -74,7 +74,7 @@ function Card({
             layoutId={hidden ? undefined : `brand-${b.id}`}
             className={`block overflow-hidden rounded-[14px] bg-white p-1.5 shadow-[0_24px_50px_-24px_rgba(15,23,42,0.45),0_2px_6px_-2px_rgba(15,23,42,0.08)] ring-1 ring-black/[0.06] ${hidden ? 'invisible' : ''}`}
           >
-            <span className="block aspect-[4/3] overflow-hidden rounded-[10px]">
+            <span className="block aspect-[4/3] overflow-hidden rounded-[10px] border border-black/[0.08]">
               <BrandArt b={b} />
             </span>
             <span className="block px-2 pt-3 pb-2 text-left">
