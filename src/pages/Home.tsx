@@ -69,7 +69,7 @@ export function Home() {
 
   return (
     <LayoutGroup>
-      <section className="relative mx-auto h-dvh min-h-[640px] w-full max-w-[1400px] overflow-hidden">
+      <section className="relative mx-auto h-[calc(100dvh-16px)] min-h-[620px] w-full max-w-[1400px] overflow-hidden sm:h-[calc(100dvh-24px)]">
         <Loader onDone={onLoaded} />
         {desktop ? (
           <>

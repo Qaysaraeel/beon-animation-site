@@ -8,8 +8,8 @@ import { LoopVideo } from './LoopVideo'
 // Desktop anchor slots (% of stage, card centre) — kept outside the hero box (≈35–65% x, 22–82% y).
 const SLOTS: [number, number, number][] = [
   [13, 26, 124],
-  [29, 13, 104],
-  [72, 14, 112],
+  [31, 23, 104],
+  [70, 22, 112],
   [88, 33, 128],
   [86, 74, 108],
   [64, 86, 100],

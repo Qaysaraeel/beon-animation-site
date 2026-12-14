@@ -9,7 +9,7 @@ import { Docs } from './pages/Docs'
 export default function App() {
   const location = useLocation()
   return (
-    <>
+    <div className="stage relative m-2 min-h-[calc(100dvh-16px)] overflow-clip rounded-[20px] sm:m-3 sm:min-h-[calc(100dvh-24px)] sm:rounded-[28px]">
       <Navbar />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
@@ -19,6 +19,6 @@ export default function App() {
           <Route path="*" element={<PageTransition><Home /></PageTransition>} />
         </Routes>
       </AnimatePresence>
-    </>
+    </div>
   )
 }
