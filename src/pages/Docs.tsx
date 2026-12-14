@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
 import { motion } from 'motion/react'
 import { AvatarSlot } from '../avatar/GlidingAvatar'
 import { brands } from '../data/brands'
@@ -8,7 +8,7 @@ import { useLang } from '../i18n/lang'
 import { docsUi } from '../i18n/ui'
 import { CodeBlock } from './docs/CodeBlock'
 import { toolIcons } from './docs/toolIcons'
-import { useDesktop } from './home/useMedia'
+import { useDesktop, useReduced } from './home/useMedia'
 
 const EASE = [0.22, 1, 0.36, 1] as const
 
@@ -22,7 +22,7 @@ function Flank({ items }: { items: { key: string; title: string; sub: ReactNode 
   const left = items.filter((_, i) => i % 2 === 0)
   const right = items.filter((_, i) => i % 2 === 1)
   const col = (list: typeof items, side: 'l' | 'r') => (
-    <div className={`flex flex-col gap-12 sm:gap-16 ${side === 'l' ? 'items-end text-right' : 'pt-12 sm:pt-14'}`}>
+    <div data-col={side} className={`flex flex-col gap-12 sm:gap-16 ${side === 'l' ? 'items-end text-right' : 'pt-12 sm:pt-14'}`}>
       {list.map((it) => (
         <motion.div
           key={it.key}
@@ -33,13 +33,15 @@ function Flank({ items }: { items: { key: string; title: string; sub: ReactNode 
           className="max-w-[260px]"
         >
           <p className="text-[14px] leading-tight font-medium text-[#1d1d1f] sm:text-[16px]">{it.title}</p>
-          <div className="mt-1.5 text-[12px] leading-snug text-[#1d1d1f]/45 sm:text-[14px]">{it.sub}</div>
+          <div className="mt-1.5 text-[12px] leading-snug text-[#1d1d1f]/45 sm:text-[14px]">
+            {typeof it.sub === 'string' ? <p>{it.sub}</p> : it.sub}
+          </div>
         </motion.div>
       ))}
     </div>
   )
   return (
-    <div className="mt-12 grid grid-cols-2 gap-x-[120px] sm:gap-x-[200px]">
+    <div className="mt-12 grid grid-cols-2 gap-x-6 sm:gap-x-12">
       {col(left, 'l')}
       {col(right, 'r')}
     </div>
@@ -59,17 +61,77 @@ function ToolTile({ name }: { name: string }) {
   )
 }
 
+/**
+ * Like the reference: every text line flanking the head slides outward on an ellipse
+ * while the sticky head passes it, and the tools row opens in the middle.
+ */
+function useFlowAround(root: RefObject<HTMLElement | null>, face: RefObject<HTMLElement | null>, reduced: boolean) {
+  useEffect(() => {
+    const el = root.current
+    const head = face.current
+    if (!el || !head) return
+    const lines = [...el.querySelectorAll<HTMLElement>('[data-col] p, [data-col] li, [data-col] .block')].map((n) => ({
+      n,
+      side: n.closest<HTMLElement>('[data-col]')!.dataset.col === 'l' ? -1 : 1,
+      x: 0,
+    }))
+    const row = el.querySelector<HTMLElement>('[data-split]')
+    let split = 0
+    let raf = 0
+    const k = reduced ? 1 : 0.22
+    const tick = () => {
+      raf = 0
+      const f = head.getBoundingClientRect()
+      const cy = f.top + f.height / 2
+      const rx = f.width / 2 + (f.width > 120 ? 28 : 8)
+      const ry = f.height / 2 + 36
+      let moving = false
+      const reach = (r: DOMRect) => {
+        const dy = r.top + r.height / 2 - cy
+        return Math.abs(dy) < ry ? Math.sqrt(1 - (dy / ry) ** 2) : 0
+      }
+      for (const l of lines) {
+        const target = l.side * rx * reach(l.n.getBoundingClientRect())
+        l.x += (target - l.x) * k
+        if (Math.abs(target - l.x) > 0.3) moving = true
+        l.n.style.transform = l.x ? `translateX(${l.x.toFixed(1)}px)` : ''
+      }
+      if (row) {
+        const target = (f.width - 16) * reach(row.getBoundingClientRect())
+        split += (target - split) * k
+        if (Math.abs(target - split) > 0.3) moving = true
+        row.style.setProperty('--split', `${split.toFixed(1)}px`)
+      }
+      if (moving) raf = requestAnimationFrame(tick)
+    }
+    const kick = () => {
+      if (!raf) raf = requestAnimationFrame(tick)
+    }
+    kick()
+    window.addEventListener('scroll', kick, { passive: true })
+    window.addEventListener('resize', kick)
+    return () => {
+      cancelAnimationFrame(raf)
+      window.removeEventListener('scroll', kick)
+      window.removeEventListener('resize', kick)
+    }
+  }, [root, face, reduced])
+}
+
 export function Docs() {
   const { t } = useLang()
   const desktop = useDesktop()
   const avatar = desktop ? 150 : 104
   const half = Math.ceil(setupItems.length / 2)
+  const flow = useRef<HTMLElement>(null)
+  const face = useRef<HTMLDivElement>(null)
+  useFlowAround(flow, face, useReduced())
 
   return (
     <div className="pb-10">
       {/* everything in here scrolls past the avatar, which stays put */}
-      <section className="relative mx-auto w-full max-w-[860px] px-4 pt-[30vh] pb-[28vh]">
-        <div className="sticky top-[30%] z-[2] mx-auto w-fit">
+      <section ref={flow} className="relative mx-auto w-full max-w-[860px] overflow-x-clip px-4 pt-[30vh] pb-[28vh]">
+        <div ref={face} className="sticky top-[30%] z-[2] mx-auto w-fit">
           <AvatarSlot size={avatar} follow />
         </div>
 
@@ -122,11 +184,12 @@ export function Docs() {
           <Caption>{t(docsUi.toolsTitle)}</Caption>
           <ul
             aria-label={t(docsUi.toolsTitle)}
+            data-split
             className="mt-10 flex max-w-[300px] flex-wrap items-center justify-center gap-2 rounded-[12px] sm:max-w-none sm:flex-nowrap border border-white bg-white/40 p-2.5 shadow-[0_12px_33px_-18px_rgba(16,54,99,0.6)] backdrop-blur-md"
           >
             {setupItems.map((it, i) => (
               <span key={it.name} className="contents">
-                {i === half && <li aria-hidden className="hidden sm:block" style={{ width: avatar - 24 }} />}
+                {i === half && <li aria-hidden className="-mx-1 hidden w-[var(--split,0px)] sm:block" />}
                 <ToolTile name={it.name} />
               </span>
             ))}
@@ -147,7 +210,7 @@ export function Docs() {
       </section>
 
       {/* after the avatar lets go: what to type */}
-      <section className="mx-auto grid w-full max-w-[640px] gap-4 px-4">
+      <section className="mx-auto grid w-full max-w-[640px] grid-cols-[minmax(0,1fr)] gap-4 px-4">
         <Caption>{t(docsUi.startTitle)}</Caption>
         <CodeBlock label={t(docsUi.installTitle)} text={installCmd} />
         {docSteps
