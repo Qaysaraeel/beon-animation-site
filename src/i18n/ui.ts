@@ -9,6 +9,18 @@ export const ui = {
   status: { id: 'PKL di Beon Intermedia', en: 'Intern at Beon Intermedia' },
 } satisfies Record<string, I18n>
 
+export const avatarUi = {
+  label: { id: 'Avatar Qaysar, klik untuk ngobrol', en: 'Qaysar avatar, click to chat' },
+  // rapid clicks: indexed by how wound up it gets
+  combo: [
+    { id: 'eh, eh!', en: 'hey, hey!' },
+    { id: 'geli tau!', en: 'that tickles!' },
+    { id: 'pusiiing…', en: 'so dizzy…' },
+  ],
+  calmDown: { id: 'udah ah, cukup ya', en: 'okay, that is enough' },
+  nudge: { id: 'psst… klik aku', en: 'psst… click me' },
+}
+
 export const homeUi = {
   heroTitle: { id: 'Qaysar — workflow animasi AI di Beon', en: 'Qaysar — AI animation workflow at Beon' },
   heroLines: [
@@ -22,14 +34,6 @@ export const homeUi = {
     { id: 'render di M1 Pro, lho', en: 'rendered on an M1 Pro, btw' },
     { id: '7 style, 1 brief', en: '7 styles, 1 brief' },
   ],
-  // rapid clicks on the avatar: index by how wound up it gets
-  combo: [
-    { id: 'eh, eh!', en: 'hey, hey!' },
-    { id: 'geli tau!', en: 'that tickles!' },
-    { id: 'pusiiing…', en: 'so dizzy…' },
-  ],
-  calmDown: { id: 'udah ah, klik videonya aja', en: 'okay, go click a video' },
-  nudge: { id: 'psst… klik aku', en: 'psst… click me' },
   hint: { id: 'Klik salah satu video', en: 'Click any video' },
   loading: { id: 'memuat', en: 'loading' },
   tokenLabel: { id: 'Perkiraan token', en: 'Estimated tokens' },
@@ -55,6 +59,12 @@ export const homeUi = {
 } satisfies Record<string, I18n | I18n[]>
 
 export const brandUi = {
+  bubbles: [
+    { id: 'pilih brand-nya!', en: 'pick a brand!' },
+    { id: '3 brand, 3 skill', en: '3 brands, 3 skills' },
+    { id: 'logo & palet ikut kebawa', en: 'logo & palette come along' },
+    { id: 'talent-nya juga udah siap', en: 'the talent is ready too' },
+  ],
   title: { id: 'Brand', en: 'Brands' },
   sub: { id: 'Tiga brand Beon, masing-masing punya skill sendiri.', en: 'Three Beon brands, each with its own skill.' },
   hint: { id: 'Tarik kartunya, atau klik untuk detail', en: 'Drag a card, or click for details' },
@@ -64,9 +74,15 @@ export const brandUi = {
   close: { id: 'Tutup', en: 'Close' },
   prev: { id: 'Brand sebelumnya', en: 'Previous brand' },
   next: { id: 'Brand berikutnya', en: 'Next brand' },
-} satisfies Record<string, I18n>
+} satisfies Record<string, I18n | I18n[]>
 
 export const docsUi = {
+  bubbles: [
+    { id: 'scroll pelan-pelan ya', en: 'scroll slowly' },
+    { id: 'cuma 4 langkah kok', en: 'only 4 steps' },
+    { id: 'tiap tahap kamu ACC', en: 'you approve every stage' },
+    { id: 'perintahnya tinggal salin', en: 'just copy the commands' },
+  ],
   title: { id: 'Dokumentasi', en: 'Docs' },
   sub: { id: 'Dari naskah sampai video jadi, dalam 4 langkah.', en: 'From script to finished video, in 4 steps.' },
   copy: { id: 'Salin', en: 'Copy' },
@@ -91,4 +107,4 @@ export const docsUi = {
   skillsBrand: { id: '3 skill brand', en: '3 brand skills' },
   startTitle: { id: 'Mulai', en: 'Get started' },
   installTitle: { id: 'Instalasi', en: 'Install' },
-} satisfies Record<string, I18n>
+} satisfies Record<string, I18n | I18n[]>

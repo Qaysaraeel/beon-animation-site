@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode, type RefObject } from 'react'
 import { motion } from 'motion/react'
-import { AvatarSlot } from '../avatar/GlidingAvatar'
+import { TalkingAvatar } from '../avatar/TalkingAvatar'
 import { brands } from '../data/brands'
 import { docSteps, installCmd, setupItems, stages } from '../data/docs'
 import { styles } from '../data/styles'
@@ -132,7 +132,7 @@ export function Docs() {
       {/* everything in here scrolls past the avatar, which stays put */}
       <section ref={flow} className="relative mx-auto w-full max-w-[860px] overflow-x-clip px-4 pt-[30vh] pb-[28vh]">
         <div ref={face} className="sticky top-[30%] z-[2] mx-auto w-fit">
-          <AvatarSlot size={avatar} follow />
+          <TalkingAvatar size={avatar} bubbles={docsUi.bubbles} follow />
         </div>
 
         <h1 className="sr-only">{t(docsUi.title)}</h1>
