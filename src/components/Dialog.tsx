@@ -18,11 +18,23 @@ export function Dialog(props: Props) {
   // Remember the trigger during render: child effects run before ours and would steal focus first.
   const trigger = useRef<HTMLElement | null>(null)
   if (props.open && !trigger.current) trigger.current = document.activeElement as HTMLElement | null
+  const onCloseRef = useRef(props.onClose)
+  onCloseRef.current = props.onClose
   useLayoutEffect(() => {
     if (!props.open && trigger.current) {
       trigger.current.focus?.()
       trigger.current = null
     }
+    // Closed by Esc/×/backdrop: drop the history entry we pushed on open.
+    if (!props.open && window.history.state?.beonDialog) window.history.back()
+  }, [props.open])
+  // Phone Back button closes the dialog instead of leaving the page.
+  useEffect(() => {
+    if (!props.open) return
+    if (!window.history.state?.beonDialog) window.history.pushState({ ...window.history.state, beonDialog: true }, '')
+    const onPop = () => onCloseRef.current()
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
   }, [props.open])
   return createPortal(<AnimatePresence>{props.open && <Inner {...props} />}</AnimatePresence>, document.body)
 }

@@ -34,3 +34,21 @@ test('Tab wraps inside the dialog', async () => {
     expect(dlg.contains(document.activeElement)).toBe(true)
   }
 })
+
+test('browser Back closes the dialog instead of leaving the page', async () => {
+  const onClose = vi.fn()
+  const { rerender } = render(
+    <Dialog open onClose={onClose} labelledBy="t" closeLabel="Tutup">
+      <h2 id="t">Judul</h2>
+    </Dialog>,
+  )
+  const before = window.location.href
+  window.history.back()
+  await vi.waitFor(() => expect(onClose).toHaveBeenCalledTimes(1))
+  expect(window.location.href).toBe(before)
+  rerender(
+    <Dialog open={false} onClose={onClose} labelledBy="t" closeLabel="Tutup">
+      <h2 id="t">Judul</h2>
+    </Dialog>,
+  )
+})

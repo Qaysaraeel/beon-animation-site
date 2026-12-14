@@ -84,7 +84,7 @@ test('closing the dialog pauses the full video', async () => {
   expect(pause).toHaveBeenCalled()
 })
 
-test('switching lang while open keeps dialog open and changes text', async () => {
+test('dialog text follows the lang context (UI blocks switching while open)', async () => {
   mount()
   await userEvent.click(card(/3D Ricks Clip/))
   await userEvent.click(screen.getByRole('button', { name: /english/i }))
