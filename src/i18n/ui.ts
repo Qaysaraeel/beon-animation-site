@@ -32,3 +32,13 @@ export const homeUi = {
   next: { id: 'Style berikutnya', en: 'Next style' },
   styleWord: { id: 'Style', en: 'Style' },
 } satisfies Record<string, I18n | I18n[]>
+
+export const brandUi = {
+  title: { id: 'Brand', en: 'Brands' },
+  sub: { id: 'Tiga brand Beon, masing-masing punya skill sendiri.', en: 'Three Beon brands, each with its own skill.' },
+  hint: { id: 'Tarik kartunya, atau klik untuk detail', en: 'Drag a card, or click for details' },
+  palette: { id: 'Palet', en: 'Palette' },
+  talent: { id: 'Talent', en: 'Talent' },
+  rules: { id: 'Aturan konsep', en: 'Concept rules' },
+  close: { id: 'Tutup', en: 'Close' },
+} satisfies Record<string, I18n>
