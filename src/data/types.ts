@@ -17,6 +17,11 @@ export interface StyleItem {
   group: '2D' | '3D'
   tokenPct: [number, number]
   tagline: I18n
+  /** two "best for" chips, from Beon Animation/docs/STYLES.md "Memilih style" */
+  bestFor: [I18n, I18n]
+  /** aspect ratios delivered */
+  formats: string
+  durationSec: number
   loopSrc: string
   fullSrc: string
   poster: string

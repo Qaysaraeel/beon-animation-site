@@ -56,3 +56,11 @@ test('4 doc steps, 6 stages 0..5', () => {
   expect(docSteps.map((d) => d.no)).toEqual([1, 2, 3, 4])
   expect(stages.map((s) => s.no)).toEqual([0, 1, 2, 3, 4, 5])
 })
+
+test('every style has 2 best-for chips, a format and a duration', () => {
+  for (const s of styles) {
+    expect(s.bestFor).toHaveLength(2)
+    expect(s.formats).toContain('9:16')
+    expect(s.durationSec).toBeGreaterThan(30)
+  }
+})
