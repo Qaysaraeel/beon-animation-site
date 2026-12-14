@@ -4,6 +4,7 @@ import { styles } from '../../data/styles'
 import { useLang } from '../../i18n/lang'
 import { docsUi } from '../../i18n/ui'
 import { CodeBlock } from './CodeBlock'
+import { toolIcons } from './toolIcons'
 
 export function SectionHead({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
@@ -11,6 +12,21 @@ export function SectionHead({ eyebrow, title }: { eyebrow: string; title: string
       <p className="text-[12px] font-medium tracking-[0.08em] text-[#86868b] uppercase">{eyebrow}</p>
       <h2 className="mt-1 text-[22px] font-semibold tracking-[-0.025em] text-[#1d1d1f] sm:text-[24px]">{title}</h2>
     </div>
+  )
+}
+
+function ToolIcon({ name, dim }: { name: string; dim?: boolean }) {
+  const ic = toolIcons[name]
+  if (!ic) return null
+  return (
+    <span
+      aria-hidden
+      className={`grid size-9 shrink-0 place-items-center rounded-[10px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.06)] ring-1 ring-black/[0.06] ${dim ? 'opacity-60' : ''}`}
+    >
+      <svg viewBox="0 0 24 24" className="size-[18px]" fill={ic.color}>
+        <path d={ic.d} />
+      </svg>
+    </span>
   )
 }
 
@@ -31,11 +47,16 @@ export function Setup() {
             key={it.name}
             className={`border-black/[0.06] px-5 py-4 sm:px-6 ${i > 0 ? 'border-t' : ''} ${i === 1 ? 'sm:border-t-0' : ''} ${i % 2 === 1 ? 'sm:border-l' : ''}`}
           >
-            <div className="flex items-baseline justify-between gap-3">
-              <span className={`text-[15px] font-semibold tracking-[-0.015em] ${it.optional ? 'text-[#6e6e73]' : 'text-[#1d1d1f]'}`}>{it.name}</span>
-              <span className="shrink-0 text-[12px] text-[#86868b] tabular-nums">{t(it.version)}</span>
+            <div className="flex gap-3.5">
+              <ToolIcon name={it.name} dim={it.optional} />
+              <div className="min-w-0 flex-1">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className={`text-[15px] font-semibold tracking-[-0.015em] ${it.optional ? 'text-[#6e6e73]' : 'text-[#1d1d1f]'}`}>{it.name}</span>
+                  <span className="shrink-0 text-[12px] text-[#86868b] tabular-nums">{t(it.version)}</span>
+                </div>
+                <p className="mt-1 text-[13px] leading-relaxed text-[#6e6e73]">{t(it.use)}</p>
+              </div>
             </div>
-            <p className="mt-1 text-[13px] leading-relaxed text-[#6e6e73]">{t(it.use)}</p>
           </li>
         ))}
       </ul>
