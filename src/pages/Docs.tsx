@@ -6,12 +6,12 @@ import { Stepper } from './docs/Stepper'
 export function Docs() {
   const { t } = useLang()
   return (
-    <section className="mx-auto w-full max-w-3xl px-4 pt-20 pb-16 sm:pt-24">
+    <section className="mx-auto w-full max-w-[720px] px-4 pt-20 pb-16 sm:pt-24">
       <div className="mb-3 flex justify-center">
         <AvatarSlot size={72} />
       </div>
-      <h1 className="text-center font-heading text-4xl font-medium tracking-tight sm:text-5xl">{t(docsUi.title)}</h1>
-      <p className="mt-2 mb-10 text-center text-muted-foreground">{t(docsUi.sub)}</p>
+      <h1 className="text-center text-4xl font-semibold tracking-[-0.035em] text-[#1d1d1f] sm:text-5xl">{t(docsUi.title)}</h1>
+      <p className="mt-2 mb-10 text-center text-[17px] text-[#6e6e73]">{t(docsUi.sub)}</p>
       <Stepper />
     </section>
   )

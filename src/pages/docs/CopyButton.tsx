@@ -17,7 +17,7 @@ export function CopyButton({ text }: { text: string }) {
           // clipboard blocked: leave the text selectable instead
         }
       }}
-      className="min-h-9 cursor-pointer rounded-lg bg-card/10 px-3 text-xs font-medium text-on-primary ring-1 ring-white/20 transition-colors hover:bg-card/20"
+      className="-mr-2 min-h-9 cursor-pointer rounded-md px-2 text-[13px] text-[#0066cc] transition-colors hover:bg-black/[0.04]"
     >
       <span aria-live="polite">{done ? t(docsUi.copied) : t(docsUi.copy)}</span>
     </button>
